@@ -15,7 +15,7 @@ function autoClose(server, connection) {
 async function createServer(options) {
     let serverOptions = Object.assign({}, options);
 
-    if (!serverOptions.port && !serverOptions.path) {
+    if (!serverOptions.port && !serverOptions.host) {
         serverOptions = null;
     }
 
