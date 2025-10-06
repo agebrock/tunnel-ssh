@@ -36,6 +36,18 @@ export interface TunnelOptions {
    * @default false
   */
   reconnectOnError: boolean;
+  /*
+   * specifies handler for keyboard-interactive authentication
+   * @default undefined
+   * @see https://www.npmjs.com/package/ssh2?activeTab=readme#client-events
+  */
+  keyboardInteractiveHandler?: (
+    name: string,
+    instructions: string,
+    instructionsLang: string,
+    prompts: { prompt: string; echo: boolean }[],
+    finish: (responses: string[]) => void
+  ) => void;
 }
 
 /**
