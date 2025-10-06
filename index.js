@@ -35,11 +35,15 @@ async function createServer(options) {
     });
 }
 
-async function createSSHConnection(config) {
+async function createSSHConnection(config, keyboardInteractiveHandler) {
     return new Promise(function (resolve, reject) {
         let conn = new Client();
         conn.on('ready', () => resolve(conn));
         conn.on('error', reject);
+        // It should be set before connect().
+        if (keyboardInteractiveHandler){
+            conn.on('keyboard-interactive', keyboardInteractiveHandler);
+        }
         conn.connect(config);
     });
 }
@@ -58,7 +62,7 @@ async function createTunnel( tunnelOptions, serverOptions, sshOptions, forwardOp
     return new Promise(async function (resolve, reject) {
 
         try {
-            sshConnection = await createSSHConnection(sshOptionslocal);
+            sshConnection = await createSSHConnection(sshOptionslocal, tunnelOptionsLocal.keyboardInteractiveHandler);
             addListenerSshConnection(sshConnection);
         } catch (e) {
             if (server) {
